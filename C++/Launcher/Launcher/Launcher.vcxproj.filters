@@ -30,6 +30,33 @@
     <ClInclude Include="Launcher.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="server\myThreadArgument.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="server\myThread.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="server\mySocket.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="server\mySemaphore.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="server\myLog.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="server\myHostInfo.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="server\myException.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="server\myEvent.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Application.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp">
@@ -60,6 +87,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="server\myThreadArgument.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Application.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

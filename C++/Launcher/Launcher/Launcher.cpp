@@ -11,6 +11,8 @@
 #include "mySemaphore.h"
 #include "myThread.h"
 #include "myThreadArgument.h"
+#include "Application.h"
+
 
 	myLog winLog;
 
@@ -27,6 +29,12 @@
 		// this client connection
 		myTcpSocket* clientConnection = clientArgument->getClientConnect();
 		string clientName = clientArgument->getHostName();
+
+		CApplication *pApplications[10];
+		int AppCount = 0;
+
+
+
 
 		// the server is communicating with this client here
 		while (1)
@@ -52,12 +60,16 @@
 			}
 			else // send to the client
 			{
-				char messageToClient[MAX_MSG_LEN + 1];
-				memset(messageToClient, 0, sizeof(messageToClient));
-				cout << "[SEND to " << clientName << "]: ";
-				cin.getline(messageToClient, MAX_MSG_LEN);
-				winLog << "[SEND to " << clientName << "]: " << messageToClient << endl;
-				clientConnection->sendMessage(string(messageToClient));
+				//Blender Calling for rendering bleder files
+				if (messageFromClient.compare("R")==0 )
+				{
+					pApplications[AppCount] = new CApplication("C:\\Program Files\\Blender Foundation\\Blender 2.91\\blender.exe -b D:\\PALANI\\Personal\\MyBlender\\Character\\Rajini\\rajini_v3.blend -a", clientConnection,
+						clientHandleThreadForApplication);
+
+					pApplications[AppCount]->execute();
+					AppCount++;
+				}
+
 				coutSemaphore->unlock();
 			}
 		}

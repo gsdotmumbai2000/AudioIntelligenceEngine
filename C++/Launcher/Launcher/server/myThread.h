@@ -57,4 +57,7 @@ private:
 
     static void getErrorDetail(int&,string&);
 };
+
+
+
 #endif
