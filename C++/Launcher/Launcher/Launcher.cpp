@@ -30,11 +30,8 @@
 		myTcpSocket* clientConnection = clientArgument->getClientConnect();
 		string clientName = clientArgument->getHostName();
 
-		CApplication *pApplications[10];
+		CApplication *pApplications[10] = { NULL };
 		int AppCount = 0;
-
-
-
 
 		// the server is communicating with this client here
 		while (1)
@@ -44,7 +41,10 @@
 			// receive from the client
 
 			int numBytes = clientConnection->recieveMessage(messageFromClient);
-			if (numBytes == -99) break;
+			if (numBytes == -99)
+			{
+				break;
+			}
 
 			// write to the console and the log file, so lock the semaphore
 			coutSemaphore->lock();
@@ -55,19 +55,78 @@
 			// if the client wants to discount
 			if (messageFromClient.compare("quit") == 0 || messageFromClient.compare("Quit") == 0)
 			{
+				for (int c = 0; c < 10; c++)
+				{
+					if (pApplications[c])
+					{
+						delete pApplications[c];
+						pApplications[c] = NULL;						
+					}
+					
+				}
+				
+
+
 				coutSemaphore->unlock();
 				break;
 			}
 			else // send to the client
 			{
 				//Blender Calling for rendering bleder files
-				if (messageFromClient.compare("R")==0 )
-				{
-					pApplications[AppCount] = new CApplication("C:\\Program Files\\Blender Foundation\\Blender 2.91\\blender.exe -b D:\\PALANI\\Personal\\MyBlender\\Character\\Rajini\\rajini_v3.blend -a", clientConnection,
-						clientHandleThreadForApplication);
+				string temp_str;
+				string input_param; 
 
-					pApplications[AppCount]->execute();
+				stringstream ss(messageFromClient);
+				getline(ss, input_param, ' ');
+
+				if (input_param.compare("R") == 0) // BLENDER
+				{
+					string ApplicationPath = "C:\\Program Files\\Blender Foundation\\Blender 2.90\\blender.exe -b " ;
+
+					getline(ss, input_param, ' ');
+					ApplicationPath = ApplicationPath + input_param + " -a";
+
+
+					CApplication *pBlenderApp = new CApplication(ApplicationPath, clientConnection,clientHandleThreadForApplication);
+
+
+					//pApplications[AppCount] = new CApplication("C:\\Program Files\\Blender Foundation\\Blender 2.91\\blender.exe -b D:\\PALANI\\Personal\\MyBlender\\Character\\Rajini\\rajini_v3.blend -a", clientConnection,
+					//clientHandleThreadForApplication);
+
+
+					pApplications[AppCount] = pBlenderApp;
+					pBlenderApp->execute();
+
 					AppCount++;
+				}
+
+				if (input_param.compare("P") == 0) // powershell
+				{
+					string ApplicationPath = "C:\\Program Files\\Blender Foundation\\Blender 2.91\\xxxx.exe -b ";
+
+					getline(ss, input_param, ' ');
+					ApplicationPath = ApplicationPath + input_param + " -a";
+
+
+					CApplication *pBlenderApp = new CApplication(ApplicationPath, clientConnection, clientHandleThreadForApplication);
+
+
+					//pApplications[AppCount] = new CApplication("C:\\Program Files\\Blender Foundation\\Blender 2.91\\blender.exe -b D:\\PALANI\\Personal\\MyBlender\\Character\\Rajini\\rajini_v3.blend -a", clientConnection,
+					//clientHandleThreadForApplication);
+
+
+					//pApplications[AppCount]->execute();
+
+					pBlenderApp->execute();
+
+					AppCount++;
+				}
+				else
+				{
+					char messageToClient[MAX_MSG_LEN + 1];
+					memset(messageToClient, 0, sizeof(messageToClient));
+					strcpy(messageToClient, "Hey");
+					clientConnection->sendMessage(string(messageToClient));
 				}
 
 				coutSemaphore->unlock();
@@ -167,7 +226,7 @@ int APIENTRY _tWinMain(_In_ HINSTANCE hInstance,
 
 		myHostInfo serverInfo;
 		string serverName = serverInfo.getHostName();
-		string serverIPAddress = "192.168.0.107"; //serverInfo.getHostIPAddress();
+		string serverIPAddress = serverInfo.getHostIPAddress();
 		cout << "my localhost (server) information:" << endl;
 		cout << "	Name:    " << serverName << endl;
 		cout << "	Address: " << serverIPAddress << endl;
