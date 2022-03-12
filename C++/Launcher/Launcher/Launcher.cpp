@@ -81,7 +81,7 @@
 
 				if (input_param.compare("R") == 0) // BLENDER
 				{
-					string ApplicationPath = "C:\\Program Files\\Blender Foundation\\Blender 2.90\\blender.exe -b " ;
+					string ApplicationPath = "blender.exe -b " ;
 
 					getline(ss, input_param, ' ');
 					ApplicationPath = ApplicationPath + input_param + " -a";
@@ -99,6 +99,28 @@
 
 					AppCount++;
 				}
+
+				if (input_param.compare("O") == 0) // OpenPose
+				{
+					string ApplicationPath = "blender.exe -b ";
+
+					getline(ss, input_param, ' ');
+					ApplicationPath = ApplicationPath + input_param + " -a";
+
+
+					CApplication *pBlenderApp = new CApplication(ApplicationPath, clientConnection, clientHandleThreadForApplication);
+
+
+					//pApplications[AppCount] = new CApplication("C:\\Program Files\\Blender Foundation\\Blender 2.91\\blender.exe -b D:\\PALANI\\Personal\\MyBlender\\Character\\Rajini\\rajini_v3.blend -a", clientConnection,
+					//clientHandleThreadForApplication);
+
+
+					pApplications[AppCount] = pBlenderApp;
+					pBlenderApp->execute();
+
+					AppCount++;
+				}
+
 
 				if (input_param.compare("P") == 0) // powershell
 				{

@@ -1,7 +1,40 @@
-DATE: 02/21/21 - 19:43:14                    syslog.log
+DATE: 02/27/21 - 18:07:31                    syslog.log
 
 system started ...
 
 initialize the winsock library ... successful
 
 Retrieve the local host name and address:
+		==> Name: RMM-LT-1130.corp.continuum.net
+		==> Address: 192.168.0.107
+
+Summary of socket settings:
+   Socket Id:     964
+   port #:        1200
+   debug:         false
+   reuse addr:    false
+   keep alive:    true
+   send buf size: 65536
+   recv bug size: 65536
+   blocking:      true
+   linger on:     false
+   linger seconds: 0
+
+
+server finishes binding process... 
+server is waiting for client calls ... 
+
+==> A client from [RMM-LT-1130.corp.continuum.net-A] is connected!
+
+[RECV fr RMM-LT-1130.corp.continuum.net-A]: R deaeresdfas
+
+-----------------------------------------------------------------
+server (name:RMM-LT-1130.corp.continuum.net) status report:
+   the following clients have successfully connected with server: 
+         RMM-LT-1130.corp.continuum.net-A
+   the following clients have shutdown the connection: 
+-----------------------------------------------------------------
+
+[RECV fr RMM-LT-1130.corp.continuum.net-A]: 
+[RECV fr RMM-LT-1130.corp.continuum.net-A]: 
+[RECV fr RMM-LT-1130.corp.continuum.net-A]: quit

@@ -16,7 +16,7 @@
 #include <malloc.h>
 #include <memory.h>
 #include <tchar.h>
-
+#include <sstream>
 
 
 // TODO: reference additional headers your program requires here
